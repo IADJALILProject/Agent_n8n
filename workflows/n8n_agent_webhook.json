@@ -1,0 +1,31 @@
+{
+  "name": "Agent webhook → Invoke API (JWT dans body)",
+  "nodes": [
+    {
+      "parameters": { "path": "agent-hook", "options": {} },
+      "id": "Webhook",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [80, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8000/agent/invoke",
+        "authentication": "none",
+        "jsonParameters": true,
+        "options": {
+          "headerParametersJson": "{\"Authorization\":\"={{$json.token ? 'Bearer '+$json.token : ''}}\"}"
+        }
+      },
+      "id": "HTTP_Request",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [360, 300]
+    }
+  ],
+  "connections": { "Webhook": { "main": [[{ "node": "HTTP Request", "type": "main", "index": 0 }]] } },
+  "active": false
+}
